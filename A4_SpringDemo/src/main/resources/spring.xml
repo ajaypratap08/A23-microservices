@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans
+        http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- Example of defining bean in different ways -->
+
+    <!-- <bean id="alien1" class="org.example.Alien" scope="singleton"> -->
+
+    <!-- <bean id="alien1" class="org.example.Alien" autowire="byName"> -->
+
+    <!-- ✅ Using autowire byType -->
+    <bean id="alien1" class="org.example.Alien" autowire="byType">
+
+        <!-- ✅ Injecting simple property -->
+        <property name="age" value="21"/>
+
+        <!-- ✅ Injecting dependency using Inner Bean -->
+        <!-- <property name="com" ref="com2"/> -->
+        <property name="com">
+            <!-- Inner Bean definition -->
+            <bean class="org.example.Laptop"/>
+        </property>
+
+        <!-- ✅ Constructor-based injection examples (commented out for reference) -->
+
+        <!--
+        <constructor-arg value="21"></constructor-arg>
+        <constructor-arg ref="lap1"></constructor-arg>
+        -->
+
+        <!--
+        <constructor-arg type="org.example.Laptop" ref="lap1"/>
+        <constructor-arg type="int" value="21"/>
+        -->
+
+        <!--
+        <constructor-arg index="1" ref="lap1"/>
+        <constructor-arg index="0" value="21"/>
+        -->
+
+        <!--
+        <constructor-arg name="lap" ref="lap1"/>
+        <constructor-arg name="age" value="21"/>
+        -->
+
+    </bean>
+
+    <!-- ✅ Example of defining Laptop as a separate bean -->
+    <!--
+    <bean id="com1" class="org.example.Laptop" primary="true">
+    </bean>
+    -->
+
+    <!-- ✅ Example of lazy initialization -->
+    <!--
+    <bean class="org.example.Desktop" lazy-init="true"></bean>
+    -->
+
+</beans>
