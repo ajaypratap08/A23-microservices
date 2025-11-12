@@ -15,7 +15,6 @@ public class UserService {
     BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
     public User saveUser(User user){
         user.setPassword(encoder.encode(user.getPassword()));
-        System.out.println(user.getPassword());
         return userRepo.save(user);
     }
 

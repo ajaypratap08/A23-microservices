@@ -19,20 +19,24 @@ public class JobController {
     public String home(){
          return "home";
      }
+
      @GetMapping("addjob")
     public String addjob(){
          return "addjob";
      }
+
     @GetMapping("success")
     public String success(){
         return "success";
     }
+
     @GetMapping("viewalljobs")
     public String viewJobs(Model m){
         List<JobPost> jobs = service.getAllJobs();
         m.addAttribute("jobPosts",jobs);
         return "viewalljobs";
     }
+
     @PostMapping("handleForm")
     public String handleForm(JobPost jobPost){
          service.addJob(jobPost);

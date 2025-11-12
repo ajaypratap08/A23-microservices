@@ -14,11 +14,11 @@ public class DemoJdbc {
         int sid = 8;
         String sname = "Ayush";
         int marks = 48;
-        PreparedStatement ps  = con.prepareStatement(sql);
+        PreparedStatement ps  = con.prepareStatement(sql);// IT I LIKE A MESSANGER SQL<-JDBC
         ps.setInt(1,sid);
         ps.setString(2,sname);
         ps.setInt(3,marks);
-        ps.executeUpdate();
+        ps.executeUpdate();//EXECUTEING QUERY
         Statement st = con.createStatement();
         ResultSet rs = st.executeQuery("SELECT sid, sname, marks FROM student");
         show(rs);

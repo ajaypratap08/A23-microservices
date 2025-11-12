@@ -20,13 +20,12 @@ import java.util.function.Function;
 @Service
 public class JwtService {
 
-    // ✅ Remove \r\n
     private static final String SECRET = "TmV3U2VjcmV0S2V5Rm9ySldUU2lnbmluZ1B1cnBvc2VzMTIzNDU2Nzg=";
 
     private final String secretKey;
 
     public JwtService() {
-        this.secretKey = SECRET; // ✅ Use static key (development)
+        this.secretKey = SECRET;
         // Or: this.secretKey = generateSecretKey(); // If you want dynamic key
     }
 
