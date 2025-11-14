@@ -2,6 +2,7 @@ package com.example.A22_QuizApp.service;
 
 import com.example.A22_QuizApp.dao.QuestionDao;
 import com.example.A22_QuizApp.model.Question;
+import com.example.A22_QuizApp.model.QuestionWrapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -13,8 +14,14 @@ import java.util.List;
 public class QuestionService {
     @Autowired
     QuestionDao questionDao;
-    public List<Question> getAllQuestion() {
-       return questionDao.findAll();
+
+    public ResponseEntity<List<Question>> getAllQuestion() {
+       try{
+           return new ResponseEntity<>(questionDao.findAll(),HttpStatus.OK);
+       }catch (Exception e){
+           e.printStackTrace();
+       }
+        return new ResponseEntity<>(questionDao.findAll(),HttpStatus.BAD_REQUEST);
     }
 
     public ResponseEntity<List<Question>> getQuestionsByCategory(String category) {
